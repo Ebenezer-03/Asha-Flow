@@ -1,0 +1,9 @@
+video
+pitch
+docs
+**/node_modules
+**/.venv
+**/dist
+**/data
+**/__pycache__
+.env*

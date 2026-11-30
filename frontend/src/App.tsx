@@ -92,6 +92,11 @@ export default function App() {
       <h1 className="font-eb-garamond mt-8 mb-6 text-5xl leading-[0.95] tracking-tight md:text-7xl">
         Speak the visit. <span className="text-fog">The register writes itself.</span>
       </h1>
+      {!['localhost', '127.0.0.1'].includes(location.hostname) && (
+        <p className="mb-4 rounded-[12px] border-2 border-vast-ink bg-ember-glow p-3 font-semibold">
+          Public demo: do not enter real patient details. The register is shared by all visitors and resets without notice.
+        </p>
+      )}
       <p role="status" className={notice ? 'card mb-4 !py-3' : 'sr-only'}>
         {notice}
       </p>

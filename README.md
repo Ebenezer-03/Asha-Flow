@@ -9,7 +9,7 @@
 **Messy field speech in. Reviewed maternal health records out.**<br>
 Speak a visit note in Hinglish, Tanglish or English, check it by ear, and save it to a register.
 
-[**Run it ↗**](#run-locally) &nbsp;·&nbsp; [**API docs ↗**](#a-runnable-api-call) &nbsp;·&nbsp; [**Pipeline ↗**](#architecture)
+[**Live demo ↗**](https://asha-flow.vercel.app) &nbsp;·&nbsp; [**Run it ↗**](#run-locally) &nbsp;·&nbsp; [**API docs ↗**](#a-runnable-api-call) &nbsp;·&nbsp; [**Pipeline ↗**](#architecture)
 
 ![Prototype](https://img.shields.io/badge/status-prototype-f0d7ff?labelColor=1a1a1a) ![No API keys](https://img.shields.io/badge/API_keys-none-034f46?labelColor=1a1a1a) ![Docker Compose](https://img.shields.io/badge/run-docker_compose-ffffeb?labelColor=1a1a1a) ![Tests](https://img.shields.io/badge/backend_tests-33_passing-034f46?labelColor=1a1a1a)
 
@@ -99,7 +99,7 @@ Nothing is stored until **Confirm & Sync**. The register shows totals, a high-ri
 2. **Review and verify.** The API returns the record, corrections, warnings, alerts and read-back text. The browser shows and speaks them.
 3. **Confirm and keep.** `/api/records` validates the record, recomputes its risk level on the server and writes it to SQLite on a Docker volume.
 
-**Trust boundaries.** Parsing, triage and storage run on your machine; no model or external API receives the note from the backend. Live browser speech recognition is provided by the browser and, in Chrome, usually sends audio to an online service. There is no authentication or encryption, so both ports bind to `127.0.0.1` only.
+**Trust boundaries.** Parsing, triage and storage run on your machine; no model or external API receives the note from the backend. Live browser speech recognition is provided by the browser and, in Chrome, usually sends audio to an online service. There is no authentication or encryption, so the Docker setup binds both ports to `127.0.0.1` only. The [hosted demo](#hosted-demo) is public and processes notes on Vercel.
 
 ## Technical design
 
@@ -200,6 +200,12 @@ $env:WEB_PORT=3100; docker compose up --build           # PowerShell
 cd backend && pip install -r requirements.txt && uvicorn main:app --port 8000
 cd frontend && npm ci && npm run dev                    # http://localhost:5173
 ```
+
+### Hosted demo
+
+https://asha-flow.vercel.app runs the frontend as static files and the API as a Vercel Python function ([vercel.json](vercel.json), [api/index.py](api/index.py)).
+
+> **Do not enter real patient details.** The demo has no login, so any visitor can read, add or delete records. Its SQLite file is temporary: records can disappear or differ between requests. Use Docker for a persistent register.
 
 ## For Build for Bharat judges
 
