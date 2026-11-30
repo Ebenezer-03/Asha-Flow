@@ -13,7 +13,7 @@ Speak a visit note in Hinglish, Tanglish or English, check it by ear, and save i
 
 ![Prototype](https://img.shields.io/badge/status-prototype-f0d7ff?labelColor=1a1a1a) ![No API keys](https://img.shields.io/badge/API_keys-none-034f46?labelColor=1a1a1a) ![Docker Compose](https://img.shields.io/badge/run-docker_compose-ffffeb?labelColor=1a1a1a) ![Tests](https://img.shields.io/badge/backend_tests-33_passing-034f46?labelColor=1a1a1a)
 
-[Why ASHA-Flow](#why-asha-flow) · [Features](#what-you-can-do) · [Screenshots](#in-action) · [Architecture](#architecture) · [Technical design](#technical-design) · [Run locally](#run-locally) · [For judges](#for-build-for-bharat-judges)
+[Why ASHA-Flow](#why-asha-flow) · [Features](#what-you-can-do) · [Screenshots](#in-action) · [Architecture](#architecture) · [Technical design](#technical-design) · [Run locally](#run-locally) · [For&nbsp;judges](#for-build-for-bharat-judges)
 
 <img src="docs/images/home.png" alt="ASHA-Flow workbench: voice capture on the left, ANC register on the right" width="100%">
 
@@ -180,8 +180,8 @@ Interactive docs: http://localhost:8000/docs
 You only need Docker. No API keys and no `.env` file.
 
 ```bash
-git clone https://github.com/Ebenezer-03/Verba.git
-cd Verba
+git clone https://github.com/Ebenezer-03/Asha-Flow.git
+cd Asha-Flow
 docker compose up --build
 ```
 

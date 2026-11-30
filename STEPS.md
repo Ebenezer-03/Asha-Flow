@@ -3,7 +3,7 @@
 - [x] Backend, parser, triage, tests
 - [x] Frontend, voice loop, Docker Compose
 - [ ] Smoke test in Chrome with a **live** spoken Hinglish/Tanglish note including a correction; check pill, anemia flag, read-back, persistence, CSV
-- [x] Push to a **public** GitHub repo: https://github.com/Ebenezer-03/Verba
+- [x] Push to a **public** GitHub repo: https://github.com/Ebenezer-03/Asha-Flow
 - [ ] Optional: deploy (Vercel + Render)
 - [x] Demo video rendered (73 s, source in `video/`)
 - [ ] Upload the video to YouTube as Public
