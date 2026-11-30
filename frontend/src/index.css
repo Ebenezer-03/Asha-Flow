@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@import "./theme.css";
+@theme { --color-alert: #b91c1c; } /* clinical red: the one off-palette colour */
+body { background: var(--color-lumen-cream); color: var(--color-vast-ink); font-family: var(--font-figtree); }
+@layer components {
+  .card { @apply rounded-3xl border-2 border-vast-ink bg-lumen-cream p-5 sm:p-8; }
+  .btn { @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-[12px] border-2 border-vast-ink px-5 py-3 font-medium disabled:cursor-not-allowed disabled:opacity-50; }
+  .pill { @apply rounded-full border-2 border-vast-ink px-3 py-0.5 text-sm; }
+}
+.wave { display: flex; height: 24px; align-items: center; gap: 4px; }
+.wave i { width: 4px; height: 8px; border-radius: 4px; background: currentColor; }
+.wave.live i { animation: wave .8s ease-in-out infinite alternate; }
+@keyframes wave { to { height: 24px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }

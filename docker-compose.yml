@@ -1,0 +1,17 @@
+services:
+  backend:
+    build: ./backend
+    ports: ["127.0.0.1:${API_PORT:-8000}:8000"]
+    volumes: ["asha-data:/data"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:${WEB_PORT:-3000}:80"]
+    depends_on:
+      backend: { condition: service_healthy }
+volumes:
+  asha-data:

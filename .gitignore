@@ -1,0 +1,14 @@
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+data/
+.env
+*.db
+video/renders/
+video/.venv/
+video/.hyperframes/
+*.log
+pitch/
+video/assets/
+video/index.html
