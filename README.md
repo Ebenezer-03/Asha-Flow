@@ -1,19 +1,23 @@
+<div align="center">
+
 <img src="docs/images/banner.png" alt="ASHA-Flow: speak the visit, the register writes itself" width="100%">
 
 # ASHA-Flow
 
 **A**ccredited **S**ocial **H**ealth **A**ctivist voice-to-register **Flow**
 
-**Messy field speech in. Reviewed maternal health records out.**
+**Messy field speech in. Reviewed maternal health records out.**<br>
 Speak a visit note in Hinglish, Tanglish or English, check it by ear, and save it to a register.
 
-[Run it](#run-locally) · [API docs](#a-runnable-api-call) · [Pipeline](#architecture)
+[**Run it ↗**](#run-locally) &nbsp;·&nbsp; [**API docs ↗**](#a-runnable-api-call) &nbsp;·&nbsp; [**Pipeline ↗**](#architecture)
 
 ![Prototype](https://img.shields.io/badge/status-prototype-f0d7ff?labelColor=1a1a1a) ![No API keys](https://img.shields.io/badge/API_keys-none-034f46?labelColor=1a1a1a) ![Docker Compose](https://img.shields.io/badge/run-docker_compose-ffffeb?labelColor=1a1a1a) ![Tests](https://img.shields.io/badge/backend_tests-33_passing-034f46?labelColor=1a1a1a)
 
 [Why ASHA-Flow](#why-asha-flow) · [Features](#what-you-can-do) · [Screenshots](#in-action) · [Architecture](#architecture) · [Technical design](#technical-design) · [Run locally](#run-locally) · [For judges](#for-build-for-bharat-judges)
 
-![ASHA-Flow workbench: voice capture on the left, ANC register on the right](docs/images/home.png)
+<img src="docs/images/home.png" alt="ASHA-Flow workbench: voice capture on the left, ANC register on the right" width="100%">
+
+</div>
 
 ## Why ASHA-Flow
 
@@ -56,29 +60,40 @@ Nothing is stored until **Confirm & Sync**. The register shows totals, a high-ri
 
 ## In action
 
-### A correction, resolved
-<img src="docs/images/card-hi.png" alt="Health card showing weight corrected from 54 kg to 55 kg and a moderate anemia flag" width="440">
+<table>
+<tr>
+<td width="50%" align="center" valign="top">
+<h3>A correction, resolved</h3>
+<img src="docs/images/card-hi.png" alt="Health card showing weight corrected from 54 kg to 55 kg and a moderate anemia flag" width="100%">
+<p><sub>Hinglish: the corrected weight is kept and Hb 9.2 g/dL raises a high-risk flag.</sub></p>
+</td>
+<td width="50%" align="center" valign="top">
+<h3>A critical flag</h3>
+<img src="docs/images/card-ta.png" alt="Health card showing a critical gestational hypertension flag from a Tanglish note" width="100%">
+<p><sub>Tanglish: BP 140/90 raises a critical alert; <i>"62 kg illa 64 kg"</i> resolves to 64 kg.</sub></p>
+</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top">
+<h3>Hear it before saving</h3>
+<img src="docs/images/readback.png" alt="Read-back panel with a Hindi summary and the Confirm and Sync button" width="100%">
+<p><sub>The Hindi summary is written in Latin script and passed to the browser's speech engine.</sub></p>
+</td>
+<td width="50%" align="center" valign="top">
+<h3>The register</h3>
+<img src="docs/images/register.png" alt="ANC register with total, high-risk and synced-today counts" width="100%">
+<p><sub>Totals, a high-risk filter and CSV export.</sub></p>
+</td>
+</tr>
+</table>
 
-Hinglish scenario: the corrected weight is kept and Hb 9.2 g/dL raises a high-risk flag.
-
-### A critical flag
-<img src="docs/images/card-ta.png" alt="Health card showing a critical gestational hypertension flag from a Tanglish note" width="440">
-
-Tanglish scenario: BP 140/90 raises a critical alert; *"62 kg illa 64 kg"* resolves to 64 kg.
-
-### Hear it before saving
-<img src="docs/images/readback.png" alt="Read-back panel with a Hindi summary and the Confirm and Sync button" width="440">
-
-The Hindi summary is written in Latin script and passed to the browser's speech engine.
-
-### The register
-<img src="docs/images/register.png" alt="ANC register with total, high-risk and synced-today counts" width="640">
-
-All people and values shown are fictional demo data.
+<p align="center"><sub>All people and values shown are fictional demo data.</sub></p>
 
 ## Architecture
 
-![Architecture: browser capture, review, read-back and confirm, backed by a FastAPI parser, triage rules and SQLite](docs/images/architecture.png)
+<p align="center">
+<img src="docs/images/architecture.png" alt="Architecture: browser capture, review, read-back and confirm, backed by a FastAPI parser, triage rules and SQLite" width="100%">
+</p>
 
 1. **Capture and resolve.** The browser sends the note to `/api/extract`. The parser normalizes it, follows each correction chain and range-checks every vital.
 2. **Review and verify.** The API returns the record, corrections, warnings, alerts and read-back text. The browser shows and speaks them.
